@@ -6,6 +6,12 @@
       openFirewall = true;
       openInternalFirewall = true;
       ui.enable = true;
+      config = {
+        ManagementURL = {
+          Scheme = "https";
+          Host = "957438.xyz:443"; # Replace with your domain (and :port if not 443)
+        };
+      };
     };
 
     # Required for NetBird MagicDNS to resolve internal peer hostnames properly
