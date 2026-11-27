@@ -4,6 +4,7 @@
     imports = with inputs.self.modules.nixos; [
       flatpak
       whatisit
+      netbird
     ];
     environment.systemPackages = with pkgs; [
       parted
@@ -45,6 +46,7 @@
       yubikey-manager
       yubikey-personalization
       firefox
+      bitwarden-desktop
     ];
     services.flatpak.packages = [
       "com.github.vikdevelop.photopea_app"
