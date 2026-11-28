@@ -5,6 +5,7 @@
       flatpak
       whatisit
       netbird
+      yubikey
     ];
     environment.systemPackages = with pkgs; [
       parted
@@ -43,8 +44,6 @@
       session-desktop
       signal-desktop
       oniux
-      yubikey-manager
-      yubikey-personalization
       firefox
       bitwarden-desktop
     ];
