@@ -18,6 +18,7 @@
       vesktop
       drawpile
       kicad
+      freecad-wayland
     ];
     services.flatpak.packages = [
       "org.jdownloader.JDownloader"
