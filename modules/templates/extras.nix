@@ -19,6 +19,7 @@
       drawpile
       kicad
       freecad-wayland
+      chatgpt
     ];
     services.flatpak.packages = [
       "org.jdownloader.JDownloader"

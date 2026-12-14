@@ -6,6 +6,7 @@
       whatisit
       netbird
       yubikey
+      orca
     ];
     environment.systemPackages = with pkgs; [
       parted
@@ -23,7 +24,6 @@
       kdePackages.kio-fuse
       kdePackages.kleopatra
       kdePackages.okular
-      zotero
       localsend
       qdirstat
       piper

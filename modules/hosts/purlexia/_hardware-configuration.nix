@@ -17,7 +17,6 @@
 
   boot.initrd.luks.devices."enc-pv" = {
     device = "/dev/disk/by-partlabel/CRYPT";
-    preLVM = true;
   };
   
 
