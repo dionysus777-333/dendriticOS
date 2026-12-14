@@ -43,18 +43,18 @@
           mkLuaInline "hl.dsp.window.resize()";
 
         fullscreen = mode:
-          mkLuaInline "hl.dsp.window.fullscreen(${toLua { } mode}, 'toggle')";
+          mkLuaInline "hl.dsp.window.fullscreen(${toLua { } { mode = mode; action = "toggle"; }})";
 
         floating =
-          mkLuaInline "hl.dsp.window.float({ action = 'toggle' })";
+          mkLuaInline "hl.dsp.window.float(${toLua { } { action = "toggle"; }})";
 
         workspace = workspace:
           mkLuaInline "hl.dsp.focus(${toLua { } { workspace = workspace; }})";
 
         movetoworkspace = workspace:
-          mkLuaInline "hl.dsp.window.move(${toLua { } { workspace = workspace; }}, 'false')";
+          mkLuaInline "hl.dsp.window.move(${toLua { } { workspace = workspace; follow = false; }})";
 
-        resizeactive = 
+        resizeactive =
           mkLuaInline "hl.dsp.window.resize()";
       };
 
@@ -99,6 +99,8 @@
         enable = true;
         xwayland.enable = true;
         systemd.enable = true;
+        # Uncomment if you used the NixOS portal workaround earlier:
+        # portalPackage = null;
 
         # Generate ~/.config/hypr/hyprland.lua
         configType = "lua";
@@ -107,7 +109,6 @@
           #
           # Variables
           #
- 
           mod = {
             _var = mod;
           };
@@ -161,14 +162,19 @@
           };
 
           gesture = {
-            fingers = 3; direction = "horizontal"; action = "workspace";
+            fingers = 3;
+            direction = "horizontal";
+            action = "workspace";
           };
 
           #
           # Monitor
           #
           monitor = lib.mkDefault {
-            output = ""; mode = "preferred"; position = "auto"; scale = "auto";
+            output = "";
+            mode = "preferred";
+            position = "auto";
+            scale = "auto";
           };
 
           config.xwayland = {
@@ -207,111 +213,101 @@
           #
           # Keybinds
           #
-          bind = lib.flatten (
-            [
-              # Workspace binds
+          bind = lib.flatten [
+            # Workspace binds
+            workspaceBinds
 
-              workspaceBinds
+            # Spawn / window management
+            (mkBind
+              "${mod} + Q"
+              dsp.close
+              { })
 
+            (mkBind
+              "${mod} + W"
+              (dsp.exec browser)
+              { })
 
-              # Spawn / window management
+            (mkBind
+              "${mod} + RETURN"
+              (dsp.exec terminal)
+              { })
 
-              (mkBind
-                "${mod} + Q"
-                dsp.close
-                { })
+            (mkBind
+              "${mod} + SHIFT + S"
+              (dsp.exec "grimblast copy area")
+              { })
 
-              (mkBind
-                "${mod} + W"
-                (dsp.exec browser)
-                { })
+            (mkBind
+              "${mod} + SHIFT + D"
+              (dsp.exec "loginctl lock-session")
+              { })
 
-              (mkBind
-                "${mod} + RETURN"
-                (dsp.exec terminal)
-                { })
+            (mkBind
+              "${mod} + SPACE"
+              (dsp.exec menu)
+              { })
 
-              (mkBind
-                "${mod} + SHIFT + S"
-                (dsp.exec "grimblast copy area")
-                { })
+            # Focus movement
+            (mkBind
+              "${mod} + H"
+              (dsp.focus "left")
+              { })
 
-              (mkBind
-                "${mod} + SHIFT + D"
-                (dsp.exec "loginctl lock-session")
-                { })
+            (mkBind
+              "${mod} + L"
+              (dsp.focus "right")
+              { })
 
-              (mkBind
-                "${mod} + SPACE"
-                (dsp.exec menu)
-                { })
+            (mkBind
+              "${mod} + J"
+              (dsp.focus "down")
+              { })
 
-              # Focus movement
+            (mkBind
+              "${mod} + K"
+              (dsp.focus "up")
+              { })
 
-              (mkBind
-                "${mod} + H"
-                (dsp.focus "l")
-                { })
+            # Fullscreen
+            (mkBind
+              "${mod} + F"
+              (dsp.fullscreen "fullscreen")
+              { })
 
-              (mkBind
-                "${mod} + L"
-                (dsp.focus "r")
-                { })
+            (mkBind
+              "${mod} + M"
+              (dsp.fullscreen "maximized")
+              { })
 
-              (mkBind
-                "${mod} + J"
-                (dsp.focus "d")
-                { })
+            # Floating
+            (mkBind
+              "${mod} + V"
+              dsp.floating
+              { })
 
-              (mkBind
-                "${mod} + K"
-                (dsp.focus "u")
-                { })
+            # Move windows
+            (mkBind
+              "${mod} + SHIFT + H"
+              (dsp.move "left")
+              { })
 
-              # Fullscreen
+            (mkBind
+              "${mod} + SHIFT + L"
+              (dsp.move "right")
+              { })
 
-              (mkBind
-                "${mod} + F"
-                (dsp.fullscreen "fullscreen")
-                { })
+            (mkBind
+              "${mod} + SHIFT + K"
+              (dsp.move "up")
+              { })
 
-              (mkBind
-                "${mod} + M"
-                (dsp.fullscreen "maximized")
-                { })
+            (mkBind
+              "${mod} + SHIFT + J"
+              (dsp.move "down")
+              { })
 
-              # Floating
-
-              (mkBind
-                "${mod} + V"
-                dsp.floating
-                { })
-
-              # Move windows
-
-              (mkBind
-                "${mod} + SHIFT + H"
-                (dsp.move "l")
-                { })
-
-              (mkBind
-                "${mod} + SHIFT + L"
-                (dsp.move "r")
-                { })
-
-              (mkBind
-                "${mod} + SHIFT + K"
-                (dsp.move "u")
-                { })
-
-              (mkBind
-                "${mod} + SHIFT + J"
-                (dsp.move "d")
-                { })
-
-
-          # Volume / brightness
-
+            # Volume / brightness
             (mkBind
               "XF86AudioRaiseVolume"
               (dsp.exec "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+")
@@ -359,34 +355,35 @@
               "XF86AudioPrev"
               (dsp.exec "playerctl previous")
               { })
+
             (mkBind
               "${mod} + mouse:272"
               dsp.drag
               {
                 mouse = true;
               })
-            ]
-          );
+          ];
+
           #
           # Start Hyprland applications.
+          # Wrapped in a list so other modules (e.g. language.nix) merge cleanly
+          # as separate hl.on(...) calls.
           #
-          # Lua mode uses the Hyprland start event instead of
-          # the old exec-once syntax.
-          #
-          on = {
-            _args = [
-              "hyprland.start"
+          on = [
+            {
+              _args = [
+                "hyprland.start"
 
-              (mkLuaInline ''
-                function()
-                  hl.exec_cmd("waybar")
-                  hl.exec_cmd("hypridle")
-                end
-              '')
-            ];
-          };
+                (mkLuaInline ''
+                  function()
+                    hl.exec_cmd("waybar")
+                    hl.exec_cmd("hypridle")
+                  end
+                '')
+              ];
+            }
+          ];
         };
       };
     };
 }
-
