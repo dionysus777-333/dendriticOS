@@ -7,6 +7,7 @@
       netbird
       yubikey
       orca
+      artcraft
     ];
     environment.systemPackages = with pkgs; [
       parted
