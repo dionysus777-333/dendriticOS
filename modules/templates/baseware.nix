@@ -7,6 +7,7 @@
       netbird
       yubikey
       orca
+      hermes
       artcraft
     ];
     environment.systemPackages = with pkgs; [
