@@ -4,6 +4,7 @@
     imports = with inputs.self.modules.nixos; [
       flatpak
       electrum-ltc
+      vocalinux
     ];
     nixpkgs.config.permittedInsecurePackages = [
       #"python3.14-ecdsa-0.19.2"
