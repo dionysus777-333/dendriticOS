@@ -54,6 +54,9 @@
         movetoworkspace = workspace:
           mkLuaInline "hl.dsp.window.move(${toLua { } { workspace = workspace; follow = false; }})";
 
+        toggleSpecial = name:
+          mkLuaInline "hl.dsp.workspace.toggle_special(${toLua { } name})";
+
         resizeactive =
           mkLuaInline "hl.dsp.window.resize()";
       };
@@ -362,6 +365,17 @@
               {
                 mouse = true;
               })
+
+            # Scratchpad (special workspace)
+            (mkBind
+              "${mod} + 0"
+              (dsp.toggleSpecial "scratch")
+              { })
+
+            (mkBind
+              "${mod} + SHIFT + 0"
+              (dsp.movetoworkspace "special:scratch")
+              { })
           ];
 
           #
