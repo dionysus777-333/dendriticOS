@@ -365,15 +365,14 @@
               {
                 mouse = true;
               })
-
             # Scratchpad (special workspace)
             (mkBind
-              "${mod} + 0"
+              "${mod} + GRAVE"
               (dsp.toggleSpecial "scratch")
               { })
 
             (mkBind
-              "${mod} + SHIFT + 0"
+              "${mod} + SHIFT + GRAVE"
               (dsp.movetoworkspace "special:scratch")
               { })
           ];
